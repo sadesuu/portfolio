@@ -53,23 +53,6 @@ const revealObserver = new IntersectionObserver(
 
 revealTargets.forEach(el => revealObserver.observe(el));
 
-/* ─── 4. Skill bar animation ─── */
-const skillBars = document.querySelectorAll('.skill-row__fill');
-
-const skillObserver = new IntersectionObserver(
-  (entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('animated');
-        skillObserver.unobserve(entry.target);
-      }
-    });
-  },
-  { threshold: 0.4 }
-);
-
-skillBars.forEach(bar => skillObserver.observe(bar));
-
 /* ─── 5. Active nav link on scroll ─── */
 const sections  = document.querySelectorAll('section[id], .contact[id]');
 const navLinks  = document.querySelectorAll('.nav__link');
